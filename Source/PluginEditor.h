@@ -9,8 +9,12 @@ public:
     void resized() override;
 
 private:
-    juce::Slider output;
-    juce::AudioProcessorValueTreeState::SliderAttachment outputAttachment;
-
+    XdlibsProcessor& processor;
+    juce::OwnedArray<juce::Slider> knobs;
+    juce::OwnedArray<juce::Label> labels;
+    juce::OwnedArray<juce::AudioProcessorValueTreeState::SliderAttachment> attachments;
+    juce::OwnedArray<juce::ToggleButton> locks;
+    juce::ComboBox presets;
+    juce::TextButton random { "RANDOMIZE FX" }, undo { "Undo" }, redo { "Redo" };
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (XdlibsEditor)
 };
